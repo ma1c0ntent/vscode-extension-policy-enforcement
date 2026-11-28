@@ -1,0 +1,21 @@
+---
+- name: Validate approved VS Code extension identifiers and versions
+  ansible.builtin.assert:
+    that:
+      - item.extension_id is match('^[A-Za-z0-9][A-Za-z0-9-]*\.[A-Za-z0-9][A-Za-z0-9-]*$')
+      - >-
+        item.version in ['stable', '*'] or
+        item.version is match('^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$')
+    fail_msg: >-
+      Invalid approved VS Code extension entry:
+      extension_id={{ item.extension_id }},
+      version={{ item.version }}.
+      Expected a valid publisher.extension identifier and
+      either a valid major.minor.patch version, stable, or *.
+    success_msg: >-
+      Validated {{ item.extension_id }} {{ item.version }}
+  loop: "{{ approved_extensions.list | selectattr('status', 'equalto', 'approved') | list }}"
+  loop_control:
+    label: "{{ item.extension_id }} {{ item.version }}"
+  delegate_to: localhost
+  run_once: true

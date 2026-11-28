@@ -1,0 +1,8 @@
+extension_id,version,target_platform,status,vsix_sha256,tier,automated_decision,risk_score,approved_by,approved_date,review_due,ticket,conditions,notes
+ms-kubernetes-tools.vscode-kubernetes-tools,1.4.1,,approved,ad9c12f041dcd72df2a675ca7b0fb310ba0366a7f854e97349b426ffdfc08da1,2,ENHANCED REVIEW,37,Example Reviewer,2026-11-25,2027-05-25,SWAPP-0001,"telemetry off; Workspace Trust enforced",Example row - vscan 67 dispositioned as false positives
+ms-python.python,stable,,approved,,2,ENHANCED REVIEW,,Example Reviewer,2026-11-25,2027-05-25,SWAPP-0002,telemetry off,"stable = any non-pre-release version"
+ms-python.debugpy,stable,,approved,,2,ENHANCED REVIEW,,Example Reviewer,2026-11-25,2027-05-25,SWAPP-0002,,
+redhat.vscode-yaml,1.19.1,,approved,,2,ENHANCED REVIEW,,Example Reviewer,2026-11-25,2027-05-25,SWAPP-0003,,
+esbenp.prettier-vscode,11.0.0,,approved,,1,STANDARD REVIEW,,Example Reviewer,2026-11-25,2027-05-25,SWAPP-0004,,
+github,stable,,denied,,1,,,Example Reviewer,2026-11-25,2027-05-25,SWAPP-0005,,"publisher-level approval (bare publisher ID)"
+outsidestorm.monochrome-theme-pro,*,,denied,,2,DENY,83,Example Reviewer,2026-11-25,,SWAPP-0006,,GlassWorm-style indicators

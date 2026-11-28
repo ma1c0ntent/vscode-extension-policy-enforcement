@@ -1,0 +1,16 @@
+---
+- name: Initialize approved extension version mapping
+  ansible.builtin.set_fact:
+    vscode_extension_versions: {}
+
+- name: Build approved extension version mapping
+  ansible.builtin.set_fact:
+    vscode_extension_versions: >-
+      {{ vscode_extension_versions | combine({
+           item.extension_id: (vscode_extension_versions[item.extension_id] | default([])) + [item.version]
+         }) }}
+  loop: "{{ approved_extensions.list | selectattr('status', 'equalto', 'approved') }}"
+  loop_control:
+    label: "{{ item.extension_id }} {{ item.version }}"
+
+

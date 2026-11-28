@@ -1,0 +1,16 @@
+---
+- name: Read approved extensions CSV
+  community.general.read_csv:
+    path: "{{ approved_extensions_csv }}"
+  register: approved_extensions
+  delegate_to: localhost
+  run_once: true
+
+- name: Validate approved extensions CSV
+  ansible.builtin.include_tasks: validate_policy.yml
+
+- name: Build VS Code extension policy
+  ansible.builtin.include_tasks: build_policy.yml
+
+- name: Deploy VS Code extension policy
+  ansible.builtin.include_tasks: deploy_policy.yml

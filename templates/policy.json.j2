@@ -1,0 +1,11 @@
+{% set policy = {'*': false} %}
+{% for extension_id, versions in vscode_extension_versions | dictsort %}
+{%   if '*' in versions %}
+{%     set _ = policy.update({extension_id: true}) %}
+{%   elif 'stable' in versions %}
+{%     set _ = policy.update({extension_id: 'stable'}) %}
+{%   else %}
+{%     set _ = policy.update({extension_id: versions | unique | sort}) %}
+{%   endif %}
+{% endfor %}
+{{ {'AllowedExtensions': policy} | to_nice_json(sort_keys=false) }}

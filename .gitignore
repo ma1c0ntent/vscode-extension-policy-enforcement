@@ -1,0 +1,19 @@
+inventory/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
+# Environment files
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
+
+# Ansible
+*.retry
+*.log

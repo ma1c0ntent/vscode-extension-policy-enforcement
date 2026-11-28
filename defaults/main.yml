@@ -1,0 +1,5 @@
+---
+approved_extensions_csv: "{{ role_path }}/files/approved_extensions.csv"
+
+# Where the policy is deployed on each target host (VS Code on Linux reads this path).
+vscode_policy_remote_dest: "/etc/vscode/policy.json"

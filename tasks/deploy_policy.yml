@@ -1,0 +1,22 @@
+---
+- name: Ensure VS Code policy directory exists on target
+  ansible.builtin.file:
+    path: "{{ vscode_policy_remote_dest | dirname }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  become: true
+  when: deploy_policy | default(false) | bool
+
+- name: Deploy VS Code extension policy to target
+  ansible.builtin.template:
+    src: policy.json.j2
+    dest: "{{ vscode_policy_remote_dest }}"
+    owner: root
+    group: root
+    mode: "0644"
+    backup: true
+    validate: python3 -m json.tool %s
+  become: true
+  when: deploy_policy | default(false) | bool
